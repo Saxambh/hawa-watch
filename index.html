@@ -1,0 +1,777 @@
+<style>
+  :root {
+    --ground: #e4e1d9;
+    --surface: #f8f6f1;
+    --surface-raised: #ffffff;
+    --ink: #221f1b;
+    --ink-secondary: #6b6559;
+    --ink-muted: #948d7d;
+    --border: #d8d3c6;
+    --accent: #2f6fe0;
+    --accent-ink: #ffffff;
+    --accent-wash: #e4edfc;
+    --good: #4c9a52;
+    --moderate: #c99a24;
+    --sensitive: #dd7f2c;
+    --unhealthy: #d3452f;
+    --very-unhealthy: #8b4fc4;
+    --hazardous: #7a1f28;
+    --shadow: 0 24px 60px -20px rgba(30, 26, 20, 0.35);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #1d1a16;
+      --surface: #26221d;
+      --surface-raised: #2d2822;
+      --ink: #f3efe6;
+      --ink-secondary: #b9b2a2;
+      --ink-muted: #857e6f;
+      --border: #3a352c;
+      --accent: #6ea6ff;
+      --accent-ink: #101a2c;
+      --accent-wash: #223353;
+      --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #1d1a16;
+    --surface: #26221d;
+    --surface-raised: #2d2822;
+    --ink: #f3efe6;
+    --ink-secondary: #b9b2a2;
+    --ink-muted: #857e6f;
+    --border: #3a352c;
+    --accent: #6ea6ff;
+    --accent-ink: #101a2c;
+    --accent-wash: #223353;
+    --shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  .hw-root {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--ground);
+    min-height: 100%;
+    padding: 40px 16px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .hw-intro {
+    max-width: 480px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hw-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .hw-wordmark {
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .hw-wordmark em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hw-pitch {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  /* Phone frame */
+  .hw-phone {
+    width: 380px;
+    max-width: 92vw;
+    height: 820px;
+    max-height: 90vh;
+    background: var(--surface-raised);
+    border-radius: 40px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 14px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .hw-notch {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 22px;
+    background: var(--ink);
+    opacity: 0.9;
+    border-radius: 12px;
+    z-index: 5;
+  }
+  .hw-screenwrap {
+    flex: 1;
+    background: var(--surface);
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    padding-top: 34px;
+    display: flex;
+    flex-direction: column;
+  }
+  .hw-screen {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hw-screen::-webkit-scrollbar { display: none; }
+  .hw-screen[hidden] { display: none; }
+
+  .hw-screentitle {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hw-screentitle h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .hw-screentitle .hw-loc {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Home screen */
+  .hw-aqicard {
+    background: linear-gradient(165deg, var(--accent-wash), var(--surface-raised) 65%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hw-aqitop {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .hw-aqinum {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: 56px;
+    line-height: 0.9;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .hw-aqimeta { display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; }
+  .hw-aqilabel {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .hw-aqisub { font-size: 11px; color: var(--ink-secondary); }
+  .hw-pill {
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .hw-whocompare {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+  .hw-whocompare b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .hw-sparkwrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 34px;
+    margin-top: 2px;
+  }
+  .hw-sparkbar {
+    flex: 1;
+    border-radius: 3px 3px 1px 1px;
+    background: var(--accent);
+    opacity: 0.55;
+  }
+  .hw-sparkbar.now { opacity: 1; }
+
+  .hw-advice {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sensitive);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .hw-advice .hw-icon {
+    font-size: 18px;
+    line-height: 1;
+    margin-top: 1px;
+  }
+  .hw-advice p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink); }
+  .hw-advice strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+
+  .hw-quickrow { display: flex; gap: 10px; }
+  .hw-quickbtn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+    border-radius: 14px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    text-align: left;
+  }
+  .hw-quickbtn:hover { border-color: var(--accent); }
+  .hw-quickbtn .hw-icon { font-size: 18px; }
+  .hw-quickbtn span.label { font-size: 12px; font-weight: 700; }
+  .hw-quickbtn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .hw-quickbtn.primary span.label { color: var(--accent-ink); }
+
+  .hw-sectionlabel {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 4px 0 -6px;
+  }
+
+  /* Map screen */
+  .hw-stationlist { display: flex; flex-direction: column; gap: 8px; }
+  .hw-station {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .hw-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .hw-station .hw-sname { font-size: 13px; font-weight: 600; flex: 1; }
+  .hw-station .hw-sval { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; }
+  .hw-station .hw-sband { font-size: 10px; color: var(--ink-secondary); width: 74px; text-align: right; }
+
+  .hw-mapnote {
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    line-height: 1.5;
+  }
+
+  /* Report screen */
+  .hw-camera {
+    aspect-ratio: 16/8;
+    border-radius: 16px;
+    border: 1.5px dashed var(--border);
+    background: repeating-linear-gradient(135deg, var(--surface-raised), var(--surface-raised) 10px, var(--ground) 10px, var(--ground) 11px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--ink-secondary);
+    text-align: center;
+    padding: 12px;
+  }
+  .hw-camera .hw-icon { font-size: 28px; }
+  .hw-camera span { font-size: 12px; font-weight: 600; }
+  .hw-camera.captured {
+    background: linear-gradient(160deg, #3a3f36, #23251f);
+    border-style: solid;
+    color: #d8d3c1;
+  }
+  .hw-camera.captured .hw-icon { font-size: 32px; }
+
+  .hw-fieldgroup { display: flex; flex-direction: column; gap: 8px; }
+  .hw-fieldlabel { font-size: 11.5px; font-weight: 700; color: var(--ink-secondary); letter-spacing: 0.02em; }
+  .hw-chiprow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hw-chip {
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .hw-chip.selected { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  .hw-inputrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+  }
+  .hw-inputrow .hw-icon { font-size: 14px; opacity: 0.7; }
+  .hw-inputrow input {
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 13px;
+    color: var(--ink);
+    font-family: inherit;
+    width: 100%;
+  }
+  .hw-inputrow input::placeholder { color: var(--ink-muted); }
+  .hw-inputrow .hw-autotag { font-size: 11px; color: var(--good); font-weight: 700; white-space: nowrap; }
+
+  .hw-submitbtn {
+    margin-top: 4px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: none;
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .hw-submitbtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .hw-toast {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    background: var(--good);
+    color: #fff;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    box-shadow: 0 10px 24px -8px rgba(0,0,0,0.4);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.35s;
+    pointer-events: none;
+    z-index: 20;
+  }
+  .hw-toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Community screen */
+  .hw-statrow {
+    display: flex;
+    gap: 8px;
+  }
+  .hw-statcard {
+    flex: 1;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hw-statcard .hw-statnum {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .hw-statcard .hw-statlabel { font-size: 10.5px; color: var(--ink-secondary); line-height: 1.3; }
+
+  .hw-reportlist { display: flex; flex-direction: column; gap: 8px; }
+  .hw-reportcard {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .hw-reportcard.new-item { animation: hwSlideIn 0.4s cubic-bezier(.2,.8,.2,1); }
+  @keyframes hwSlideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hw-ricon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--accent-wash);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .hw-rmeta { flex: 1; min-width: 0; }
+  .hw-rmeta .hw-rtitle { font-size: 12.5px; font-weight: 700; }
+  .hw-rmeta .hw-rsub { font-size: 11px; color: var(--ink-secondary); }
+  .hw-rsticker { font-size: 10.5px; margin-top: 3px; font-weight: 600; }
+  .hw-rsticker.warn { color: var(--sensitive); }
+  .hw-rsticker.bad { color: var(--unhealthy); }
+  .hw-rsticker.ok { color: var(--good); }
+  .hw-rsticker.checking { color: var(--ink-muted); font-style: italic; font-weight: 500; }
+  .hw-rstatus {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 4px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hw-rstatus.submitted { background: var(--accent-wash); color: var(--accent); }
+  .hw-rstatus.review { background: #f4e6c8; color: #8a6416; }
+  .hw-rstatus.forwarded { background: #dcefe0; color: #2f7a3a; }
+
+  /* Tab bar */
+  .hw-tabbar {
+    display: flex;
+    border-top: 1px solid var(--border);
+    background: var(--surface-raised);
+    padding: 8px 6px calc(env(safe-area-inset-bottom, 0px) + 8px);
+  }
+  .hw-tab {
+    flex: 1;
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 2px;
+    cursor: pointer;
+    color: var(--ink-muted);
+    font-family: inherit;
+    border-radius: 10px;
+  }
+  .hw-tab .hw-icon { font-size: 18px; }
+  .hw-tab .hw-tablabel { font-size: 9.5px; font-weight: 700; letter-spacing: 0.01em; }
+  .hw-tab.active { color: var(--accent); }
+  .hw-tab:focus-visible, .hw-quickbtn:focus-visible, .hw-chip:focus-visible, .hw-submitbtn:focus-visible, .hw-camera:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .hw-foot {
+    max-width: 380px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hw-toast, .hw-reportcard.new-item { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="hw-root">
+  <div class="hw-intro">
+    <div class="hw-eyebrow">Mission: Emission — Informative Control Prototype</div>
+    <div class="hw-wordmark">Hawa<em>Watch</em></div>
+    <div class="hw-pitch">Real-time air quality with guidance you can act on — and a way to report the vehicles making it worse. Concept prototype for Kathmandu Valley, showing real current readings from Nepal's DEQAM sensor network.</div>
+  </div>
+
+  <div class="hw-phone">
+    <div class="hw-notch"></div>
+    <div class="hw-screenwrap">
+
+      <!-- HOME -->
+      <div class="hw-screen" data-panel="home">
+        <div class="hw-screentitle">
+          <h2>Today's air</h2>
+          <div class="hw-loc">📍 Khumaltar</div>
+        </div>
+
+        <div class="hw-aqicard">
+          <div class="hw-aqitop">
+            <div class="hw-aqinum">46</div>
+            <div class="hw-aqimeta">
+              <span class="hw-pill" style="background:var(--good)">Good</span>
+              <span class="hw-aqisub">PM2.5 · 23 µg/m³</span>
+            </div>
+          </div>
+          <div class="hw-sparkwrap" aria-hidden="true">
+            <div class="hw-sparkbar" style="height:30%"></div>
+            <div class="hw-sparkbar" style="height:38%"></div>
+            <div class="hw-sparkbar" style="height:34%"></div>
+            <div class="hw-sparkbar" style="height:42%"></div>
+            <div class="hw-sparkbar" style="height:48%"></div>
+            <div class="hw-sparkbar" style="height:40%"></div>
+            <div class="hw-sparkbar" style="height:36%"></div>
+            <div class="hw-sparkbar" style="height:50%"></div>
+            <div class="hw-sparkbar" style="height:44%"></div>
+            <div class="hw-sparkbar" style="height:52%"></div>
+            <div class="hw-sparkbar" style="height:46%"></div>
+            <div class="hw-sparkbar now" style="height:56%"></div>
+          </div>
+          <div class="hw-whocompare">Right now is <b>4.6×</b> the WHO annual PM2.5 guideline (5 µg/m³) — and this is a good day. Source: Nepal DoEnv DEQAM network, live reading captured 2026-08-14.</div>
+        </div>
+
+        <div class="hw-advice" style="border-left-color:var(--good)">
+          <div class="hw-icon">✅</div>
+          <p><strong>Good air today — safe for outdoor activity</strong>Kathmandu Valley air typically worsens sharply in the dry winter months (Nov–Feb), when temperature inversions trap traffic and industrial emissions in the valley. Check back for winter alerts.</p>
+        </div>
+
+        <div class="hw-sectionlabel">Quick actions</div>
+        <div class="hw-quickrow">
+          <button class="hw-quickbtn primary" data-goto="report">
+            <span class="hw-icon">📷</span>
+            <span class="label">Report a polluting vehicle</span>
+          </button>
+          <button class="hw-quickbtn" data-goto="map">
+            <span class="hw-icon">🗺️</span>
+            <span class="label">Check other areas</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MAP -->
+      <div class="hw-screen" data-panel="map" hidden>
+        <div class="hw-screentitle">
+          <h2>Kathmandu Valley</h2>
+          <div class="hw-loc">6 stations</div>
+        </div>
+        <div class="hw-mapnote">Real readings from Nepal's government DEQAM network, captured 2026-08-14. Kathmandu Valley's air is unusually clean right now — monsoon rain clears particulates. Readings run far higher in the dry winter months (Nov–Feb).</div>
+        <div class="hw-stationlist">
+          <div class="hw-station"><div class="hw-dot" style="background:var(--good)"></div><div class="hw-sname">Khumaltar</div><div class="hw-sval">46</div><div class="hw-sband">Good</div></div>
+          <div class="hw-station"><div class="hw-dot" style="background:var(--good)"></div><div class="hw-sname">Ratnapark-28</div><div class="hw-sval">45</div><div class="hw-sband">Good</div></div>
+          <div class="hw-station"><div class="hw-dot" style="background:var(--good)"></div><div class="hw-sname">Bhaisipati</div><div class="hw-sval">40</div><div class="hw-sband">Good</div></div>
+          <div class="hw-station"><div class="hw-dot" style="background:var(--good)"></div><div class="hw-sname">Pulchowk</div><div class="hw-sval">35</div><div class="hw-sband">Good</div></div>
+          <div class="hw-station"><div class="hw-dot" style="background:var(--good)"></div><div class="hw-sname">Birendra Sch., Bhaktapur</div><div class="hw-sval">33</div><div class="hw-sband">Good</div></div>
+          <div class="hw-station"><div class="hw-dot" style="background:var(--good)"></div><div class="hw-sname">TU Kirtipur</div><div class="hw-sval">30</div><div class="hw-sband">Good</div></div>
+        </div>
+      </div>
+
+      <!-- REPORT -->
+      <div class="hw-screen" data-panel="report" hidden>
+        <div class="hw-screentitle">
+          <h2>Report a vehicle</h2>
+        </div>
+
+        <div class="hw-camera" id="hwCamera" role="button" tabindex="0" aria-label="Capture photo">
+          <span class="hw-icon">📷</span>
+          <span>Tap to capture photo of the vehicle</span>
+        </div>
+
+        <div class="hw-fieldgroup">
+          <div class="hw-fieldlabel">Vehicle type</div>
+          <div class="hw-chiprow" id="hwVehicleChips">
+            <button class="hw-chip" data-value="Bus">🚌 Bus</button>
+            <button class="hw-chip" data-value="Microbus">🚐 Microbus</button>
+            <button class="hw-chip" data-value="Truck">🚚 Truck</button>
+            <button class="hw-chip" data-value="Car">🚗 Car</button>
+            <button class="hw-chip" data-value="Motorbike">🏍️ Motorbike</button>
+          </div>
+        </div>
+
+        <div class="hw-fieldgroup">
+          <div class="hw-fieldlabel">Location</div>
+          <div class="hw-inputrow">
+            <span class="hw-icon">📍</span>
+            <input type="text" value="Koteshwor Chowk" readonly>
+            <span class="hw-autotag">Auto-tagged</span>
+          </div>
+        </div>
+
+        <div class="hw-fieldgroup">
+          <div class="hw-fieldlabel">Plate number (optional)</div>
+          <div class="hw-inputrow">
+            <span class="hw-icon">🔢</span>
+            <input type="text" placeholder="Ba 2 Cha 1234" id="hwPlateInput">
+          </div>
+        </div>
+
+        <button class="hw-submitbtn" id="hwSubmitBtn" disabled>Submit report</button>
+      </div>
+
+      <!-- COMMUNITY -->
+      <div class="hw-screen" data-panel="community" hidden>
+        <div class="hw-screentitle">
+          <h2>Community reports</h2>
+        </div>
+        <div class="hw-statrow">
+          <div class="hw-statcard"><div class="hw-statnum">1,204</div><div class="hw-statlabel">reports this month</div></div>
+          <div class="hw-statcard"><div class="hw-statnum">68%</div><div class="hw-statlabel">forwarded to DoTM for action</div></div>
+        </div>
+        <div class="hw-sectionlabel">Recent</div>
+        <div class="hw-mapnote" style="margin-bottom:2px">Concept feature: each report is checked against DoTM's green sticker registry — would require a formal data-sharing agreement with the Department of Transport Management to work for real.</div>
+        <div class="hw-reportlist" id="hwReportList">
+          <div class="hw-reportcard">
+            <div class="hw-ricon">🚌</div>
+            <div class="hw-rmeta"><div class="hw-rtitle">Bus · Ratnapark</div><div class="hw-rsub">2 hours ago</div><div class="hw-rsticker bad">⚠️ No valid green sticker on record</div></div>
+            <div class="hw-rstatus forwarded">Forwarded</div>
+          </div>
+          <div class="hw-reportcard">
+            <div class="hw-ricon">🚚</div>
+            <div class="hw-rmeta"><div class="hw-rtitle">Truck · Kalanki</div><div class="hw-rsub">5 hours ago</div><div class="hw-rsticker warn">🟡 Valid, but flagged 2 of last 3 checks</div></div>
+            <div class="hw-rstatus review">Under review</div>
+          </div>
+          <div class="hw-reportcard">
+            <div class="hw-ricon">🚐</div>
+            <div class="hw-rmeta"><div class="hw-rtitle">Microbus · Balaju</div><div class="hw-rsub">Yesterday</div><div class="hw-rsticker bad">⚠️ Sticker expired 4 months ago</div></div>
+            <div class="hw-rstatus forwarded">Forwarded</div>
+          </div>
+          <div class="hw-reportcard">
+            <div class="hw-ricon">🚌</div>
+            <div class="hw-rmeta"><div class="hw-rtitle">Bus · Koteshwor</div><div class="hw-rsub">Yesterday</div><div class="hw-rsticker ok">✅ Valid sticker, no flags</div></div>
+            <div class="hw-rstatus submitted">Submitted</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hw-toast" id="hwToast">✅ Report submitted — thank you for helping clear the air.</div>
+    </div>
+
+    <nav class="hw-tabbar">
+      <button class="hw-tab active" data-tab="home"><span class="hw-icon">🏠</span><span class="hw-tablabel">Home</span></button>
+      <button class="hw-tab" data-tab="map"><span class="hw-icon">🗺️</span><span class="hw-tablabel">Map</span></button>
+      <button class="hw-tab" data-tab="report"><span class="hw-icon">📷</span><span class="hw-tablabel">Report</span></button>
+      <button class="hw-tab" data-tab="community"><span class="hw-icon">👥</span><span class="hw-tablabel">Reports</span></button>
+    </nav>
+  </div>
+
+  <div class="hw-foot">Concept prototype. AQI/PM2.5 readings are real, captured from Nepal's DEQAM network on 2026-08-14 — a static snapshot, not a live feed (this static page cannot poll external APIs). Report feed and green-sticker checks are illustrative. Built for the Mission: Emission group report (Energy, Building &amp; Risk, Lund University).</div>
+</div>
+
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  // scope queries to this widget instance
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  var panels = $all('.hw-screen');
+  var tabs = $all('.hw-tab');
+  var quickBtns = $all('[data-goto]');
+
+  function showPanel(name) {
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
+    tabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-tab') === name); });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { showPanel(t.getAttribute('data-tab')); });
+  });
+  quickBtns.forEach(function (b) {
+    b.addEventListener('click', function () { showPanel(b.getAttribute('data-goto')); });
+  });
+
+  // Report flow interactivity
+  var camera = document.getElementById('hwCamera');
+  var chips = $all('#hwVehicleChips .hw-chip');
+  var plateInput = document.getElementById('hwPlateInput');
+  var submitBtn = document.getElementById('hwSubmitBtn');
+  var toast = document.getElementById('hwToast');
+  var reportList = document.getElementById('hwReportList');
+
+  var state = { captured: false, vehicle: null };
+
+  function refreshSubmit() {
+    submitBtn.disabled = !(state.captured && state.vehicle);
+  }
+
+  function capturePhoto() {
+    state.captured = true;
+    camera.classList.add('captured');
+    camera.innerHTML = '<span class="hw-icon">✅</span><span>Photo captured</span>';
+    refreshSubmit();
+  }
+  camera.addEventListener('click', capturePhoto);
+  camera.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); capturePhoto(); }
+  });
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (o) { o.classList.remove('selected'); });
+      c.classList.add('selected');
+      state.vehicle = c.getAttribute('data-value');
+      refreshSubmit();
+    });
+  });
+
+  var vehicleIcon = { Bus: '🚌', Microbus: '🚐', Truck: '🚚', Car: '🚗', Motorbike: '🏍️' };
+
+  submitBtn.addEventListener('click', function () {
+    if (submitBtn.disabled) return;
+
+    var card = document.createElement('div');
+    card.className = 'hw-reportcard new-item';
+    var plate = plateInput.value.trim();
+    card.innerHTML =
+      '<div class="hw-ricon">' + vehicleIcon[state.vehicle] + '</div>' +
+      '<div class="hw-rmeta"><div class="hw-rtitle">' + state.vehicle + ' · Koteshwor Chowk</div>' +
+      '<div class="hw-rsub">Just now' + (plate ? ' · ' + plate : '') + '</div>' +
+      '<div class="hw-rsticker checking">Checking DoTM green sticker registry…</div></div>' +
+      '<div class="hw-rstatus submitted">Submitted</div>';
+    reportList.insertBefore(card, reportList.firstChild);
+
+    var stickerLine = card.querySelector('.hw-rsticker');
+    setTimeout(function () {
+      stickerLine.className = 'hw-rsticker bad';
+      stickerLine.textContent = '⚠️ No valid green sticker on record';
+    }, 1100);
+
+    toast.classList.add('show');
+    setTimeout(function () { toast.classList.remove('show'); }, 2600);
+
+    // reset form
+    state = { captured: false, vehicle: null };
+    camera.classList.remove('captured');
+    camera.innerHTML = '<span class="hw-icon">📷</span><span>Tap to capture photo of the vehicle</span>';
+    chips.forEach(function (o) { o.classList.remove('selected'); });
+    plateInput.value = '';
+    refreshSubmit();
+
+    showPanel('community');
+  });
+})();
+</script>
